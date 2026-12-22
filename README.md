@@ -9,8 +9,8 @@
 
 <p align="center">
   <a href="https://github.com/MycroCosmo?tab=repositories">Repositories</a> ·
-  <a href="https://github.com/MycroCosmo/blackbox">Developer Tools</a> ·
-  <a href="https://github.com/MycroCosmo/open-api-chat-project">AI Chatbot</a>
+  <a href="https://github.com/MycroCosmo/loco">LOCO</a> ·
+  <a href="https://github.com/MycroCosmo/blackbox">Developer Tools</a>
 </p>
 
 ## About
@@ -45,25 +45,26 @@
 
 ## Selected Projects
 
-### 01 · [MyBatis Easy Sync Starter](https://github.com/MycroCosmo/mybatis-easy-sync-starter-public)
+### 01 · [LOCO](https://github.com/MycroCosmo/loco)
+
+지도에 장소·사진·리뷰를 남기고 공유하는 서비스입니다. Flutter 앱을 고치지 않고 서버를 NestJS에서 Spring Boot로 이관했습니다. 두 서버의 응답과 DB 상태를 비교하는 테스트 1,158건으로 동작을 확인했고, 지도를 넓게 볼 때의 조회 p95를 111ms에서 21ms로 줄였습니다(로컬 비교 측정).
+
+`Java` `Spring Boot` `JPA` `PostgreSQL` `Testcontainers` `k6`
+
+### 02 · [MyBatis Easy Sync Starter](https://github.com/MycroCosmo/mybatis-easy-sync-starter-public)
 
 직접 작성한 SQL을 유지하면서 반복 CRUD 작성을 줄이는 Java 라이브러리입니다. 런타임 SQL 병합과 컴파일 시점 Mapper/XML 검증을 별도 모듈로 제공합니다.
 
 `Java` `MyBatis` `Spring Boot` `Annotation Processing` `Gradle`
 
-### 02 · [Photo Portfolio Backend](https://github.com/MycroCosmo/io-terraforming-back)
+### 03 · [Photo Portfolio Backend](https://github.com/MycroCosmo/io-terraforming-back)
 
 사진작가의 프로젝트와 이미지를 관리하는 Spring Boot API입니다. 팀 개발 이후 N+1 조회 문제, 쓰기 API 인가, GCS와 DB 사이의 보상 처리를 개인 리팩터링으로 개선했습니다.
 
 `Java` `Spring Boot` `Spring Security` `JPA` `PostgreSQL` `Google Cloud Storage`
 
-### 03 · [Dev Blackbox](https://github.com/MycroCosmo/blackbox)
+### 04 · [Dev Blackbox](https://github.com/MycroCosmo/blackbox)
 
 AI 코딩 에이전트를 위한 로컬 실행 기록 도구입니다. 개발 명령과 네트워크 실패를 기록하고, 민감 정보를 가린 장애 보고서를 만들어 디버깅 근거를 남깁니다.
 
 `TypeScript` `Node.js` `CLI` `Incident Reports`
-
-### More Projects
-
-[MSA Service](https://github.com/MycroCosmo/msa-service) · [Spring AI Chatbot](https://github.com/MycroCosmo/open-api-chat-project) · [ViewPort](https://github.com/MycroCosmo/mini_project_viewport)
-
