@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { parseFeed } from './rss.js';
+import { BlogNotFoundError, fetchBlog, parseFeed } from './rss.js';
 import { renderLatest, renderRow } from './card.js';
 
 test('Tistory text entities decode before SVG layout and remain safely escaped', () => {
@@ -28,4 +28,34 @@ test('Tistory text entities decode before SVG layout and remain safely escaped',
     assert.ok(!latest.includes('&amp;middot;'));
     assert.ok(renderRow(theme, blog.posts[1]).includes('A &amp; B &lt;C&gt; · ·'));
   }
+});
+
+test('fetchBlog retries slow or failing responses but not a missing blog', async (t) => {
+  const ok = () => new Response('<rss><channel><title>블로그</title><item><title>글</title></item></channel></rss>');
+  const timeout = () => {
+    throw new DOMException('The operation was aborted due to timeout', 'TimeoutError');
+  };
+  const run = async (steps: Array<() => Response>) => {
+    let calls = 0;
+    const mock = t.mock.method(globalThis, 'fetch', async () => steps[calls++]());
+    try {
+      return { blog: await fetchBlog('example', [0, 0]), error: null, calls };
+    } catch (error) {
+      return { blog: null, error, calls };
+    } finally {
+      mock.mock.restore();
+    }
+  };
+
+  const recovered = await run([timeout, () => new Response('', { status: 503 }), ok]);
+  assert.equal(recovered.blog?.posts[0].title, '글');
+  assert.equal(recovered.calls, 3);
+
+  const exhausted = await run([timeout, timeout, timeout]);
+  assert.equal((exhausted.error as Error).name, 'TimeoutError');
+  assert.equal(exhausted.calls, 3);
+
+  const missing = await run([() => new Response('', { status: 404 })]);
+  assert.ok(missing.error instanceof BlogNotFoundError);
+  assert.equal(missing.calls, 1);
 });

@@ -92,15 +92,35 @@ export function parseFeed(xml: string, name: string): Blog {
   };
 }
 
-export async function fetchBlog(name: string): Promise<Blog> {
+/** 티스토리 응답이 가끔 늦어서 넉넉히 기다린다 */
+const TIMEOUT_MS = 20_000;
+/** 다음 시도 전 대기 시간. 개수 + 1이 총 시도 횟수 */
+const RETRY_DELAYS_MS = [3_000, 10_000];
+
+async function fetchFeed(name: string): Promise<string> {
   const res = await fetch(`https://${name}.tistory.com/rss`, {
     headers: { 'User-Agent': 'tistory-readme-card', Accept: 'application/rss+xml, application/xml, text/xml' },
     redirect: 'follow',
-    signal: AbortSignal.timeout(4000),
+    signal: AbortSignal.timeout(TIMEOUT_MS),
   });
-  if (!res.ok) throw new BlogNotFoundError(`RSS 응답 ${res.status}`);
-  const xml = await res.text();
-  return parseFeed(xml, name);
+  // 없는 블로그 같은 4xx는 다시 시도해도 같으므로 바로 끝낸다 (429는 재시도)
+  if (res.status >= 400 && res.status < 500 && res.status !== 429) {
+    throw new BlogNotFoundError(`RSS 응답 ${res.status}`);
+  }
+  if (!res.ok) throw new Error(`RSS 응답 ${res.status}`);
+  return res.text();
+}
+
+export async function fetchBlog(name: string, retryDelays: number[] = RETRY_DELAYS_MS): Promise<Blog> {
+  for (let attempt = 0; ; attempt++) {
+    try {
+      return parseFeed(await fetchFeed(name), name);
+    } catch (err) {
+      if (err instanceof BlogNotFoundError || attempt >= retryDelays.length) throw err;
+      console.warn(`RSS 읽기 실패 (${attempt + 1}/${retryDelays.length + 1}), 다시 시도합니다: ${err}`);
+      await new Promise((resolve) => setTimeout(resolve, retryDelays[attempt]));
+    }
+  }
 }
 
 /** 한국 시간 기준 날짜 */
