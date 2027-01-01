@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="400" height="44" viewBox="0 0 400 44" role="img" aria-labelledby="card-title">
-<title id="card-title">벡터 DB, 그냥 일반 DB로 하면 안 될까?</title>
+<title id="card-title">송금 결과를 모를 때 다시 보내도 될까? [우리언제 개발기 4]</title>
 <style>text{font-family:'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Noto Sans CJK KR',system-ui,sans-serif}</style>
-<text x="4" y="27" font-size="11" font-weight="600" fill="#C2410C">DB</text>
-<text x="72" y="27" font-size="14" fill="#1F2328">벡터 DB, 그냥 일반 DB로 하면 안 될까?</text>
-<text x="396" y="27" font-size="12" fill="#59636E" text-anchor="end">12.29</text>
+<text x="4" y="27" font-size="11" font-weight="600" fill="#C2410C">개발·IT</text>
+<text x="72" y="27" font-size="14" fill="#1F2328">송금 결과를 모를 때 다시 보내도 될까? [우…</text>
+<text x="396" y="27" font-size="12" fill="#59636E" text-anchor="end">12.30</text>
 <line x1="0" y1="43.5" x2="400" y2="43.5" stroke="#ECEAE5"/>
 </svg>
